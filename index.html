@@ -23,6 +23,17 @@
       --rule: #a9a092;
       --blue: #224b8c;
       --pressed: #143366;
+      --action-fill: var(--ink);
+      --action-text: var(--paper);
+      --case-rule: var(--blue);
+      --night-paper: #191815;
+      --night-panel: #26231e;
+      --night-ink: #f1e9db;
+      --night-muted: #c2b8a8;
+      --night-rule: #756a5c;
+      --night-link: #b6cef1;
+      --night-pressed: #d7e6fb;
+      --night-accent: #e4bb83;
       --display: Georgia, ui-serif, serif;
       --body: "Segoe UI", system-ui, sans-serif;
       --measure: 72rem;
@@ -30,24 +41,28 @@
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --paper: #1d1b18;
-      --panel: #292620;
-      --ink: #f4eee3;
-      --muted: #c9c0b1;
-      --rule: #81786a;
-      --blue: #a9c8ff;
-      --pressed: #c7dbff;
+      --paper: var(--night-paper);
+      --panel: var(--night-panel);
+      --ink: var(--night-ink);
+      --muted: var(--night-muted);
+      --rule: var(--night-rule);
+      --blue: var(--night-link);
+      --pressed: var(--night-pressed);
+      --action-fill: var(--night-accent);
+      --case-rule: var(--night-accent);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --paper: #1d1b18;
-        --panel: #292620;
-        --ink: #f4eee3;
-        --muted: #c9c0b1;
-        --rule: #81786a;
-        --blue: #a9c8ff;
-        --pressed: #c7dbff;
+        --paper: var(--night-paper);
+        --panel: var(--night-panel);
+        --ink: var(--night-ink);
+        --muted: var(--night-muted);
+        --rule: var(--night-rule);
+        --blue: var(--night-link);
+        --pressed: var(--night-pressed);
+        --action-fill: var(--night-accent);
+        --case-rule: var(--night-accent);
       }
     }
     * { box-sizing: border-box; }
@@ -72,7 +87,7 @@
     .intro { max-width: 54ch; color: var(--muted); margin-top: .85rem; }
     .actions { margin-top: 1.3rem; }
     .button { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem .85rem; border: 1px solid var(--ink); font-size: .9375rem; }
-    .primary { background: var(--ink); color: var(--paper); text-decoration: none; }
+    .primary { background: var(--action-fill); border-color: var(--action-fill); color: var(--action-text); text-decoration: none; }
     .primary:hover { background: var(--blue); }
     .primary:active { background: var(--pressed); color: var(--paper); }
     .profile { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
@@ -101,9 +116,9 @@
     .project { padding-block: 1.15rem; border-top: 1px solid var(--rule); }
     .project > p, .experience p { max-width: 60ch; margin-top: .65rem; }
     .project .result { color: var(--blue); font-weight: 650; }
-    .featured { background: var(--panel); padding: clamp(1.2rem, 3vw, 2.5rem); border-top: 3px double var(--blue); }
+    .featured { background: var(--panel); padding: clamp(1.2rem, 3vw, 2.5rem); border-top: 3px double var(--case-rule); }
     .featured h3 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
-    .featured .result { margin-top: 1.35rem; }
+    .featured .result { margin-top: 1.35rem; color: var(--case-rule); }
     .experience { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
     @media (max-width: 45rem) {
       .hero, .projects, .experience { grid-template-columns: minmax(0, 1fr); }
