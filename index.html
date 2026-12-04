@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Данил Курьята, SRE / DevOps-инженер. Надёжность инфраструктуры, автоматизация CI/CD и платформенная разработка.">
+  <title>Данил Курьята, SRE / DevOps</title>
+  <style>
+    /* Hallmark · v2.0.0 · theme: Specimen (2/3) · genre: editorial · redesign: full · shape: portfolio dossier · hero: split masthead · signature: featured security platform */
+    /* Critique, Give the platform the strongest visual weight in the work section and keep contact beside the introduction. */
+    :root {
+      color-scheme: light;
+      --paper: #f7f4ed;
+      --panel: #eeeadf;
+      --ink: #201e1a;
+      --muted: #565047;
+      --rule: #a9a092;
+      --blue: #224b8c;
+      --pressed: #143366;
+      --display: Georgia, ui-serif, serif;
+      --body: "Segoe UI", system-ui, sans-serif;
+      --measure: 72rem;
+      --gap: clamp(1.25rem, 4vw, 3.5rem);
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.58 var(--body); }
+    a { color: var(--blue); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:active { color: var(--pressed); }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+    h1 { font-size: clamp(2.9rem, 8.5vw, 7.3rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(2.35rem, 4.8vw, 4.25rem); letter-spacing: -.045em; }
+    h3 { font-size: clamp(1.45rem, 2.5vw, 2.25rem); letter-spacing: -.025em; }
+    .wrap { width: min(calc(100% - 2.5rem), var(--measure)); margin-inline: auto; }
+    .links, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.3rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr); align-items: end; gap: var(--gap); padding-block: clamp(3rem, 8vw, 7rem); }
+    .role { margin-top: .65rem; font-size: clamp(1.15rem, 2.1vw, 1.5rem); }
+    .intro { max-width: 54ch; color: var(--muted); margin-top: .85rem; }
+    .actions { margin-top: 1.3rem; }
+    .button { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem .85rem; border: 1px solid var(--ink); font-size: .9375rem; }
+    .primary { background: var(--ink); color: var(--paper); text-decoration: none; }
+    .primary:hover { background: var(--blue); }
+    .primary:active { background: var(--pressed); color: var(--paper); }
+    .profile { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+    .contacts { gap: .4rem 1rem; margin-top: 1rem; }
+    .contact-label { color: var(--muted); font-size: .9375rem; }
+    .contacts .contact-label { flex-basis: 100%; }
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: min(100%, 12rem);
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--rule);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .9375rem;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+    .metric { padding: 1.05rem 1rem 1.05rem 0; }
+    .metric + .metric { border-left: 1px solid var(--rule); padding-left: 1rem; }
+    .metric strong { display: block; font: 400 clamp(1.7rem, 3.5vw, 3.1rem)/1.15 var(--display); }
+    .metric span, .note, .project > p, .experience p { color: var(--muted); }
+    .note { margin-top: .55rem; font-size: .875rem; }
+    .section { margin-block: clamp(3rem, 7vw, 6rem); }
+    .section h2 { margin-bottom: 1.35rem; }
+    .projects, .experience { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--gap); }
+    .project { padding-block: 1.15rem; border-top: 1px solid var(--rule); }
+    .project > p, .experience p { max-width: 60ch; margin-top: .65rem; }
+    .project .result { color: var(--blue); font-weight: 650; }
+    .featured { background: var(--panel); padding: clamp(1.2rem, 3vw, 2.5rem); border-top: 3px double var(--blue); }
+    .featured h3 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
+    .featured .result { margin-top: 1.35rem; }
+    .experience { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+    @media (max-width: 45rem) {
+      .hero, .projects, .experience { grid-template-columns: 1fr; }
+      .profile { border-left: 0; border-top: 1px solid var(--rule); padding: .8rem 0 0; }
+    }
+    @media (max-width: 34rem) {
+      .metrics { grid-template-columns: 1fr; }
+      .metric + .metric { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="home">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Данил Курьята</h1>
+        <p class="role">SRE / DevOps-инженер</p>
+        <p class="intro">Работаю над надёжностью инфраструктуры в Т-Банке. Автоматизирую восстановление сервисов, CI/CD и операции безопасности.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Смотреть достижения</a>
+          <a class="button" href="./Курьята%20Данил%20Резюме.pdf">Полное резюме (PDF)</a>
+        </div>
+      </div>
+      <div class="profile">
+        <div class="portrait" aria-hidden="true">Место для фото</div>
+        <nav class="links contacts" id="contacts" aria-label="Контакты">
+          <span class="contact-label">Контакты</span>
+          <a href="https://t.me/danildano">Telegram</a>
+          <a href="https://github.com/KuryataDanil">GitHub</a>
+          <a href="mailto:kuryatadanil@gmail.com">Email</a>
+          <a href="https://set.ki/fStjUdg">Сетка</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="metrics" aria-label="Результаты в цифрах">
+      <div class="metric"><strong>2000+ ВМ</strong><span>в контуре поддержки</span></div>
+      <div class="metric"><strong>60 → 5 мин</strong><span>целевое время восстановления (RTO)*</span></div>
+      <div class="metric"><strong>15+ команд</strong><span>перешли на GitLab CI</span></div>
+    </div>
+    <p class="note">* При восстановлении репликации, без учёта времени её полного завершения.</p>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Главные достижения</h2>
+      <div class="projects">
+        <article class="project featured">
+          <h3>Платформа безопасности</h3>
+          <p>Спроектировал платформу, через которую инженеры могут самостоятельно устанавливать компоненты защиты.</p>
+          <p class="result">Self-service для двух департаментов</p>
+        </article>
+        <div>
+          <article class="project">
+            <h3>Восстановление репликации</h3>
+            <p>Автоматизировал управление Oracle GoldenGate через GitLab CI и добавил статусы репликации в пайплайны.</p>
+            <p class="result">RTO сократилось с 60 до 5 минут*</p>
+          </article>
+          <article class="project">
+            <h3>Миграция CI/CD</h3>
+            <p>Инициировал переход с Jenkins на GitLab CI и переписал логику пайплайнов с Groovy на Ansible и Python.</p>
+            <p class="result">Пайплайны стали на 15% быстрее</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Опыт и образование</h2>
+      <div class="experience">
+        <div>
+          <h3><a href="https://www.tbank.ru/">Т-Банк</a></h3>
+          <p>SRE / DevOps, с февраля 2024</p>
+          <p>Поддерживаю Kubernetes и ВМ, участвую в дежурствах и наставляю стажёров.</p>
+        </div>
+        <div>
+          <h3>Образование</h3>
+          <p><a href="https://cu.ru/">Центральный университет</a>, магистратура<br>Математика и компьютерные науки, продуктовый менеджмент</p>
+          <p><a href="https://sfedu.ru/">Южный федеральный университет</a>, бакалавриат<br>Фундаментальная информатика и ИТ</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
